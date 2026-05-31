@@ -1,0 +1,161 @@
+/* ── Reset ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Body ── */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef0f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ── Chat Container ── */
+.chat-container {
+    width: 420px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Header ── */
+.chat-container h1 {
+    background: linear-gradient(135deg, #5b5ef4, #7b5ea7);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ── Chat Box ── */
+#chat-box {
+    height: 420px;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f7f7fb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+#chat-box::-webkit-scrollbar {
+    width: 5px;
+}
+#chat-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+#chat-box::-webkit-scrollbar-thumb {
+    background: #d0d0e8;
+    border-radius: 10px;
+}
+
+/* ── Messages ── */
+.message {
+    padding: 10px 14px;
+    border-radius: 18px;
+    max-width: 78%;
+    font-size: 14px;
+    line-height: 1.55;
+    word-wrap: break-word;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User message — right aligned */
+.user-message {
+    background: linear-gradient(135deg, #5b5ef4, #7b5ea7);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(91, 94, 244, 0.3);
+}
+
+/* Bot message — left aligned */
+.bot-message {
+    background: #ffffff;
+    color: #222222;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Error message */
+.bot-message.error {
+    background: #fff0f0;
+    color: #c0392b;
+}
+
+/* ── Input Area ── */
+.input-area {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 10px;
+    background: #ffffff;
+    border-top: 1px solid #ececf4;
+}
+
+#user-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1.5px solid #e0e0f0;
+    border-radius: 22px;
+    outline: none;
+    font-size: 14px;
+    background: #f5f5fb;
+    color: #222;
+    transition: border-color 0.2s;
+}
+
+#user-input:focus {
+    border-color: #5b5ef4;
+    background: #fff;
+}
+
+#user-input::placeholder {
+    color: #aaa;
+}
+
+/* ── Send Button ── */
+button {
+    background: linear-gradient(135deg, #5b5ef4, #7b5ea7);
+    color: white;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 3px 10px rgba(91, 94, 244, 0.35);
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 14px rgba(91, 94, 244, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+</style>
